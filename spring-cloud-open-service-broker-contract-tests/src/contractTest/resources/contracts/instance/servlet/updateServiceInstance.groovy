@@ -16,7 +16,7 @@
 
 package instance.servlet
 
-org.springframework.cloud.contract.spec.Contract.make {
+sh.stubborn.contract.spec.Contract.make {
     request {
         method PATCH()
         body(file("create_service_instance.json"))
