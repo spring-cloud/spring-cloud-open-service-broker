@@ -15,7 +15,7 @@
  */
 package catalog.servlet
 
-org.springframework.cloud.contract.spec.Contract.make {
+sh.stubborn.contract.spec.Contract.make {
 	request {
 		method 'GET'
 		url '/v2/catalog'

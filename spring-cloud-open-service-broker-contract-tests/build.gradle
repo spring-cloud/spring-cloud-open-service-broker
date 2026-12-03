@@ -15,13 +15,13 @@
  */
 
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
-import org.springframework.cloud.contract.verifier.config.TestFramework
-import org.springframework.cloud.contract.verifier.config.TestMode
+import sh.stubborn.contract.verifier.config.TestFramework
+import sh.stubborn.contract.verifier.config.TestMode
 
 plugins {
 	alias(libs.plugins.spring.boot) apply false
 	id 'groovy'
-	alias(libs.plugins.spring.cloud.contract)
+	alias(libs.plugins.stubborn.contract)
 }
 
 description = "Spring Cloud Open Service Broker Contract Tests"
@@ -39,23 +39,21 @@ contractTest {
 	}
 }
 
-generateContractTests {
-	mustRunAfter(checkFormatContractTest)
+// Don't format the generated contract tests. Only format the contract sources.
+tasks.matching { it.name in ['formatContractTest', 'checkFormatContractTest'] }.configureEach {
+	source = fileTree('src/contractTest/java')
 }
 
 dependencies {
-	implementation platform(libs.spring.cloud.contract.dependencies)
+	implementation platform(libs.stubborn.contract.dependencies)
 	implementation platform(SpringBootPlugin.BOM_COORDINATES)
 	testImplementation project(':spring-cloud-starter-open-service-broker')
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webflux'
 	testImplementation project(path: ':spring-cloud-open-service-broker-autoconfigure', configuration: 'testOutput')
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-verifier'
+	testImplementation 'sh.stubborn:stubborn-contract-starter-verifier'
 	testImplementation libs.blockhound.junit.platform
-	// TODO: remove the RestAssured dependencies when the managed version is upgraded to a version that supports Groovy 5
-	testImplementation libs.rest.assured.core
-	testImplementation libs.rest.assured.spring.mock.mvc
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testRuntimeOnly 'jakarta.servlet:jakarta.servlet-api'
 }
