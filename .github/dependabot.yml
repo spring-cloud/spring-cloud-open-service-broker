@@ -43,14 +43,6 @@ updates:
         update-types:
           - "version-update:semver-major"
           - "version-update:semver-minor"
-      - dependency-name: "org.springframework.cloud.contract"
-        update-types:
-          -  "version-update:semver-major"
-          -  "version-update:semver-minor"
-      - dependency-name: "org.springframework.cloud:spring-cloud-contract-dependencies"
-        update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
 
   - package-ecosystem: "gradle"
     directory: "/"
@@ -67,14 +59,6 @@ updates:
           - "version-update:semver-major"
           - "version-update:semver-minor"
       - dependency-name: "org.springframework.boot:spring-boot-dependencies"
-        update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
-      - dependency-name: "org.springframework.cloud.contract"
-        update-types:
-          -  "version-update:semver-major"
-          -  "version-update:semver-minor"
-      - dependency-name: "org.springframework.cloud:spring-cloud-contract-dependencies"
         update-types:
           - "version-update:semver-major"
           - "version-update:semver-minor"
