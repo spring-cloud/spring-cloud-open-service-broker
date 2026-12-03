@@ -39,8 +39,9 @@ contractTest {
 	}
 }
 
-generateContractTests {
-	mustRunAfter(checkFormatContractTest)
+// Don't format the generated contract tests. Only format the contract sources.
+tasks.matching { it.name in ['formatContractTest', 'checkFormatContractTest'] }.configureEach {
+	source = fileTree('src/contractTest/java')
 }
 
 dependencies {
