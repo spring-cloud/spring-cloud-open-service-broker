@@ -16,7 +16,7 @@
 
 package instance.reactive
 
-org.springframework.cloud.contract.spec.Contract.make {
+sh.stubborn.contract.spec.Contract.make {
     request {
         method DELETE()
         url '/v2/service_instances/service-instance-two-id?service_id=service-one-id&plan_id=plan-one-id'

@@ -16,7 +16,7 @@
 
 package binding.reactive
 
-org.springframework.cloud.contract.spec.Contract.make {
+sh.stubborn.contract.spec.Contract.make {
     request {
         method PUT()
         body(file("create_app_binding_rotation.json"))

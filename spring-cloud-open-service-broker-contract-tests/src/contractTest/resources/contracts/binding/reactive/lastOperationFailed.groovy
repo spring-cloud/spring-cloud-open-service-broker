@@ -16,7 +16,7 @@
 
 package binding.reactive
 
-org.springframework.cloud.contract.spec.Contract.make {
+sh.stubborn.contract.spec.Contract.make {
     request {
         method GET()
         url '/v2/service_instances/service-instance-four-id/service_bindings/service-binding-one-id/last_operation'
